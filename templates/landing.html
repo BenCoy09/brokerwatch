@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrokerWatch — MQTT broker evidence checker</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ v }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" class="brand-mark" aria-hidden="true">
+        <polygon points="12,1 23,12 12,23 1,12" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="12,7 17,12 12,17 7,12" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">BrokerWatch</span>
+    </div>
+    <p class="tagline">MQTT broker CVE &amp; misconfiguration evidence checker</p>
+  </header>
+
+  <main>
+    <section class="panel hero">
+      <p>Most SBOM and scan tools trust a broker's own version string. BrokerWatch doesn't — it connects over the raw MQTT wire protocol and tests the broker's actual behavior against known CVEs and common misconfigurations, then shows you the exact bytes that produced each result.</p>
+      <a class="cta" href="{{ url_for('app_page') }}">Launch BrokerWatch &rarr;</a>
+    </section>
+
+    <section class="panel">
+      <h2>FAQ</h2>
+
+      <details open>
+        <summary>What does it check today?</summary>
+        <p>One check runs right now: whether the broker accepts anonymous connections when it shouldn't. That's a real, commonly-missed MQTT misconfiguration — see the roadmap below for what's coming next.</p>
+      </details>
+
+      <details>
+        <summary>What does "evidence" mean?</summary>
+        <p>Every result shows the raw protocol bytes that produced it — for example the exact CONNACK return code — instead of just a pass/fail label. You can verify the result yourself without trusting our interpretation.</p>
+      </details>
+
+      <details>
+        <summary>Can I check my own broker?</summary>
+        <p>Yes. Enter any host and port BrokerWatch can reach from wherever it's running. If you're using the hosted version, your broker needs to be reachable from the public internet; for a private broker, run BrokerWatch yourself from the same network.</p>
+      </details>
+
+      <details>
+        <summary>Why MQTT, and not Matter or Zigbee?</summary>
+        <p>MQTT is the most widely deployed IoT messaging protocol, and its brokers are easy to stand up and test in isolation, which made rigorous before/after evidence possible in the time we had.</p>
+      </details>
+
+      <details>
+        <summary>What isn't built yet?</summary>
+        <p>Still in progress: a check for CVE-2021-34434 (an access-control logic flaw, not a crash — the kind of bug a crash-fuzzer won't catch), a retained-message disclosure check, and packaging this as a stage in the SafeIoT CI/CD pipeline. We're naming these openly rather than implying they're done.</p>
+      </details>
+    </section>
+
+    <p class="credit">Built for the SafeIoT Hackathon 2026 — Track 1. <a href="https://github.com/YOUR_GITHUB/brokerwatch">Source on GitHub</a></p>
+  </main>
+</body>
+</html>

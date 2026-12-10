@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrokerWatch — Run a check</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ v }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" class="brand-mark" aria-hidden="true">
+        <polygon points="12,1 23,12 12,23 1,12" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="12,7 17,12 12,17 7,12" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">BrokerWatch</span>
+    </div>
+    <p class="tagline"><a href="{{ url_for('landing') }}" class="back-link">&larr; Overview &amp; FAQ</a></p>
+  </header>
+
+  <main>
+    <section class="panel run-panel" aria-label="Run a check">
+      <form method="post" class="run-form">
+        <label>
+          <span>Host</span>
+          <input type="text" name="host" value="{{ host }}" autocomplete="off">
+        </label>
+        <label>
+          <span>Port</span>
+          <input type="text" name="port" value="{{ port }}" autocomplete="off">
+        </label>
+        <button type="submit">Run checks</button>
+      </form>
+      <p class="note">No broker to test? Try a bundled demo:
+        <a href="{{ url_for('app_page', demo='vuln') }}">known-vulnerable broker</a> ·
+        <a href="{{ url_for('app_page', demo='secure') }}">known-secure broker</a>
+      </p>
+    </section>
+
+    {% if grade %}
+    <section class="panel grade-panel" aria-label="Grade">
+      <div class="grade-box grade-{{ grade.grade|lower if grade.grade != '—' else 'none' }}">{{ grade.grade }}</div>
+      <div>
+        <div class="grade-label">{{ grade.label }}</div>
+        <div class="grade-detail">{{ grade.detail }}</div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if results %}
+    <section class="panel" aria-label="Results">
+      <table class="results">
+        <thead>
+          <tr><th>Check</th><th>Result</th><th>Evidence</th></tr>
+        </thead>
+        <tbody>
+          {% for r in results %}
+          <tr>
+            <td>{{ r.name }}</td>
+            <td><span class="status status-{{ r.result|lower }}">{{ r.result }}</span></td>
+            <td class="evidence">{{ r.evidence }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
