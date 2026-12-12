@@ -6,9 +6,9 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /opt
 RUN git clone https://github.com/eclipse-mosquitto/mosquitto.git mosq-2.0.11 \
-    && cd mosq-2.0.11 && git checkout v2.0.11 && make -j2
+    && cd mosq-2.0.11 && git checkout v2.0.11 && make binary -j2
 RUN git clone https://github.com/eclipse-mosquitto/mosquitto.git mosq-2.0.12 \
-    && cd mosq-2.0.12 && git checkout v2.0.12 && make -j2
+    && cd mosq-2.0.12 && git checkout v2.0.12 && make binary -j2
 
 RUN /opt/mosq-2.0.11/apps/mosquitto_passwd/mosquitto_passwd -b -c /opt/mosq-2.0.11/weak_passwd.txt admin admin
 RUN printf "listener 1884\nallow_anonymous true\n" > /opt/mosq-2.0.11/demo-vuln.conf
