@@ -200,3 +200,12 @@ details p {
 .grade-none { background: rgba(92,107,98,0.12); color: var(--muted); }
 .grade-label { font-weight: 600; font-size: 1rem; }
 .grade-detail { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+
+::selection { background: var(--signal); color: #fff; }
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.status-pass { color: #166b40; background: rgba(30,123,77,0.14); }
