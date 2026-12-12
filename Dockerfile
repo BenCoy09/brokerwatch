@@ -20,7 +20,7 @@ RUN printf "listener 1889\nallow_anonymous false\npassword_file /opt/mosq-2.0.12
 
 WORKDIR /app
 COPY . /app
-RUN pip3 install --break-system-packages -r requirements.txt
+RUN pip3 install -r requirements.txt
 
 RUN chmod +x /app/docker-entrypoint.sh
 EXPOSE 10000
