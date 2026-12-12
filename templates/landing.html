@@ -34,12 +34,12 @@
 
       <details open>
         <summary>What does it check today?</summary>
-        <p>One check runs right now: whether the broker accepts anonymous connections when it shouldn't. That's a real, commonly-missed MQTT misconfiguration — see the roadmap below for what's coming next.</p>
+        <p>Two checks run: whether the broker accepts anonymous connections, and whether it accepts common default credentials (admin:admin, etc.). Results combine into a single grade from A to F.</p>
       </details>
 
       <details>
         <summary>What does "evidence" mean?</summary>
-        <p>Every result shows the raw protocol bytes that produced it — for example the exact CONNACK return code — instead of just a pass/fail label. You can verify the result yourself without trusting our interpretation.</p>
+        <p>Every result shows the raw protocol bytes or credential pair that produced it — for example the exact CONNACK return code — instead of just a pass/fail label. You can verify the result yourself without trusting our interpretation.</p>
       </details>
 
       <details>
@@ -54,11 +54,11 @@
 
       <details>
         <summary>What isn't built yet?</summary>
-        <p>Still in progress: a check for CVE-2021-34434 (an access-control logic flaw, not a crash — the kind of bug a crash-fuzzer won't catch), a retained-message disclosure check, and packaging this as a stage in the SafeIoT CI/CD pipeline. We're naming these openly rather than implying they're done.</p>
+        <p>We attempted CVE-2021-34434 (an access-control logic flaw — the kind of bug a crash-fuzzer won't catch) against a known-vulnerable broker, with two different trigger orderings, and couldn't reproduce it in the time available. It isn't included as a check. Pipeline integration (the SafeIoT CI/CD stage) is done and submitted as a pull request.</p>
       </details>
     </section>
 
-    <p class="credit">Built for the SafeIoT Hackathon 2026 — Track 1. <a href="https://github.com/YOUR_GITHUB/brokerwatch">Source on GitHub</a></p>
+    <p class="credit">Built for the SafeIoT Hackathon 2026 — Track 1. <a href="https://github.com/BenCoy09/brokerwatch">Source on GitHub</a></p>
   </main>
 </body>
 </html>
